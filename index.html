@@ -139,6 +139,7 @@
     cursor:pointer;
     margin-top:4px;
   }
+  .auth-submit:disabled{ opacity:0.6; cursor:default; }
   .auth-submit:active{ opacity:0.85; }
   .auth-switch{
     text-align:center;
@@ -400,6 +401,19 @@
     max-width:90%;
   }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  .loading-overlay{
+    position:fixed; inset:0;
+    background:rgba(18,30,82,0.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+  }
+  .loading-overlay.show{ display:flex; }
 </style>
 </head>
 <body>
@@ -427,9 +441,9 @@
         <label>Password</label>
         <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
       </div>
-      <button class="auth-submit" onclick="handleLogin()">Log In</button>
+      <button class="auth-submit" id="loginBtn" onclick="handleLogin()">Log In</button>
       <div class="auth-switch">Don't have an account? <a onclick="showScreen('signup')">Sign up</a></div>
-      <div class="auth-note">This is a demo prototype. Don't use a real password you use elsewhere.</div>
+      <div class="auth-note">This is a demo prototype connected to a live Firebase project. Don't use a real password you use elsewhere.</div>
     </div>
   </div>
 
@@ -458,9 +472,9 @@
         <label>Password</label>
         <input type="password" id="signupPassword" placeholder="Choose a password" autocomplete="new-password">
       </div>
-      <button class="auth-submit" onclick="handleSignup()">Create Account</button>
+      <button class="auth-submit" id="signupBtn" onclick="handleSignup()">Create Account</button>
       <div class="auth-switch">Already have an account? <a onclick="showScreen('login')">Log in</a></div>
-      <div class="auth-note">This is a demo prototype. Don't use a real password you use elsewhere.</div>
+      <div class="auth-note">This is a demo prototype connected to a live Firebase project. Don't use a real password you use elsewhere.</div>
     </div>
   </div>
 
@@ -539,9 +553,51 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <div class="loading-overlay" id="loadingOverlay">Connecting…</div>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, doc, getDoc, setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQANN762U4_MeIKbryd_ERs3WKwvzAx4g",
+  authDomain: "taskbazar-3e585.firebaseapp.com",
+  projectId: "taskbazar-3e585",
+  storageBucket: "taskbazar-3e585.appspot.com",
+  messagingSenderId: "1014058752717",
+  appId: "1:1014058752717:web:028d8ce77af769ee4f6784"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+
+// Every account is its own document in the "accounts" collection,
+// keyed by username. Session state is kept in-memory only (per tab) —
+// it is NOT stored in Firestore, because Firestore here has no per-device
+// scoping, so a shared "current session" doc would leak one user's login
+// into every other visitor's browser.
+async function getUserRecord(username){
+  try{
+    const snap = await getDoc(doc(db, "accounts", username));
+    return snap.exists() ? snap.data() : null;
+  }catch(e){
+    console.error("Firestore read failed:", e);
+    return null;
+  }
+}
+async function saveUserRecord(username, record){
+  try{
+    await setDoc(doc(db, "accounts", username), record);
+    return true;
+  }catch(e){
+    console.error("Firestore write failed:", e);
+    return false;
+  }
+}
+
 const TASKS = [
   {id:'survey1', icon:'📋', bg:'#FDECEF', title:'Fill out a short survey', meta:'2 min · rating task', reward:8},
   {id:'video1', icon:'▶️', bg:'#FFF3E0', title:'Watch a sponsored video', meta:'30 sec · ad task', reward:3},
@@ -550,14 +606,15 @@ const TASKS = [
   {id:'poll1', icon:'🗳️', bg:'#F3ECFB', title:'Product opinion poll', meta:'1 min · quick poll', reward:5},
 ];
 
-let currentUser = null;   // username of logged-in user
-let userData = null;      // that user's saved state
+let currentUser = null;
+let userData = null;
 
 function showScreen(name){
   document.getElementById('loginScreen').style.display = name==='login' ? 'flex' : 'none';
   document.getElementById('signupScreen').style.display = name==='signup' ? 'flex' : 'none';
   document.getElementById('mainApp').style.display = name==='app' ? 'block' : 'none';
 }
+window.showScreen = showScreen;
 
 function showError(elId, msg){
   const el = document.getElementById(elId);
@@ -567,15 +624,10 @@ function showError(elId, msg){
 function clearError(elId){
   document.getElementById(elId).classList.remove('show');
 }
-
-async function getUserRecord(username){
-  try{
-    const r = await window.storage.get('account:' + username, true);
-    return r ? JSON.parse(r.value) : null;
-  }catch(e){ return null; }
-}
-async function saveUserRecord(username, record){
-  await window.storage.set('account:' + username, JSON.stringify(record), true);
+function setLoading(on, label){
+  const ov = document.getElementById('loadingOverlay');
+  if(label) ov.textContent = label;
+  ov.classList.toggle('show', on);
 }
 
 async function handleSignup(){
@@ -597,22 +649,33 @@ async function handleSignup(){
     return;
   }
 
-  const existing = await getUserRecord(username);
-  if(existing){
-    showError('signupError', 'That username is already taken.');
-    return;
+  const btn = document.getElementById('signupBtn');
+  btn.disabled = true;
+  setLoading(true, 'Creating account…');
+  try{
+    const existing = await getUserRecord(username);
+    if(existing){
+      showError('signupError', 'That username is already taken.');
+      return;
+    }
+    const record = {
+      name, password,
+      balance:0, totalEarned:0, streak:0, lastCheckin:null, doneTasks:[]
+    };
+    const ok = await saveUserRecord(username, record);
+    if(!ok){
+      showError('signupError', 'Could not reach the server. Please try again.');
+      return;
+    }
+    currentUser = username;
+    userData = record;
+    enterApp();
+  } finally {
+    btn.disabled = false;
+    setLoading(false);
   }
-
-  const record = {
-    name, password,
-    balance:0, totalEarned:0, streak:0, lastCheckin:null, doneTasks:[]
-  };
-  await saveUserRecord(username, record);
-  await window.storage.set('session', username, false);
-  currentUser = username;
-  userData = record;
-  enterApp();
 }
+window.handleSignup = handleSignup;
 
 async function handleLogin(){
   clearError('loginError');
@@ -623,25 +686,34 @@ async function handleLogin(){
     showError('loginError', 'Enter your username and password.');
     return;
   }
-  const record = await getUserRecord(username);
-  if(!record || record.password !== password){
-    showError('loginError', 'Incorrect username or password.');
-    return;
-  }
-  await window.storage.set('session', username, false);
-  currentUser = username;
-  userData = record;
-  enterApp();
-}
 
-async function handleLogout(){
-  try{ await window.storage.delete('session', false); }catch(e){}
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  setLoading(true, 'Logging in…');
+  try{
+    const record = await getUserRecord(username);
+    if(!record || record.password !== password){
+      showError('loginError', 'Incorrect username or password.');
+      return;
+    }
+    currentUser = username;
+    userData = record;
+    enterApp();
+  } finally {
+    btn.disabled = false;
+    setLoading(false);
+  }
+}
+window.handleLogin = handleLogin;
+
+function handleLogout(){
   currentUser = null;
   userData = null;
   document.getElementById('loginUsername').value = '';
   document.getElementById('loginPassword').value = '';
   showScreen('login');
 }
+window.handleLogout = handleLogout;
 
 function enterApp(){
   document.getElementById('userDisplayName').textContent = userData.name;
@@ -658,20 +730,24 @@ async function doCheckin(){
   userData.lastCheckin = today;
   userData.balance += 5;
   userData.totalEarned += 5;
-  await saveUserRecord(currentUser, userData);
   render();
-  showToast('Checked in! +৳5 added');
+  const ok = await saveUserRecord(currentUser, userData);
+  if(ok) showToast('Checked in! +৳5 added');
+  else showToast('Saved locally — connection issue, will retry next action');
 }
+window.doCheckin = doCheckin;
 
 async function completeTask(id, reward){
   if(userData.doneTasks.includes(id)) return;
   userData.doneTasks.push(id);
   userData.balance += reward;
   userData.totalEarned += reward;
-  await saveUserRecord(currentUser, userData);
   render();
-  showToast(`Task complete! +৳${reward} added`);
+  const ok = await saveUserRecord(currentUser, userData);
+  if(ok) showToast(`Task complete! +৳${reward} added`);
+  else showToast('Saved locally — connection issue, will retry next action');
 }
+window.completeTask = completeTask;
 
 function showToast(msg){
   const t = document.getElementById('toast');
@@ -680,6 +756,7 @@ function showToast(msg){
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
 }
+window.showToast = showToast;
 
 function render(){
   document.getElementById('balanceAmt').textContent = userData.balance;
@@ -715,50 +792,7 @@ function render(){
   });
 }
 
-// try to resume an existing session on load
-(async function init(){
-  try{
-    const s = await window.storage.get('session', false);
-    if(s && s.value){
-      const record = await getUserRecord(s.value);
-      if(record){
-        currentUser = s.value;
-        userData = record;
-        enterApp();
-        return;
-      }
-    }
-  }catch(e){ /* no session yet */ }
-  showScreen('login');
-})();
+showScreen('login');
 </script>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyDQANN762U4_MeIKbryd_ERs3WKwvzAx4g",
-    authDomain: "taskbazar-3e585.firebaseapp.com",
-    projectId: "taskbazar-3e585",
-    storageBucket: "taskbazar-3e585.appspot.com",
-    messagingSenderId: "1014058752717",
-    appId: "1:1014058752717:web:028d8ce77af769ee4f6784"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  // ডাটাবেস ফাংশন
-  window.storage = {
-    get: async (key) => {
-      const docRef = doc(db, "accounts", key);
-      const docSnap = await getDoc(docRef);
-      return docSnap.exists() ? { value: JSON.stringify(docSnap.data()) } : null;
-    },
-    set: async (key, value) => {
-      await setDoc(doc(db, "accounts", key), JSON.parse(value));
-    }
-  };
-  </script>
 </body>
   </html>
