@@ -46,10 +46,11 @@
     display:flex;
     flex-direction:column;
     background:
-      radial-gradient(circle at 15% -10%, rgba(244,161,0,0.30), transparent 45%),
-      linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+      radial-gradient(circle at 18% -8%, rgba(212,175,55,0.28), transparent 48%),
+      radial-gradient(circle at 85% 15%, rgba(212,175,55,0.10), transparent 40%),
+      linear-gradient(165deg, #12162B 0%, #05060B 100%);
     padding:48px 26px 30px;
-    color:#fff;
+    color:#F5EFE0;
   }
   .auth-brand{
     display:flex;
@@ -60,41 +61,56 @@
   .auth-badge{
     width:46px;height:46px;
     border-radius:50%;
-    background:var(--marigold);
+    background:radial-gradient(circle at 32% 28%, #2b2308, #0c0a04 75%);
     display:flex;align-items:center;justify-content:center;
-    font-size:22px;
-    border:2px solid #fff;
+    border:1.5px solid #D4AF37;
+    box-shadow:0 0 16px rgba(212,175,55,0.45), inset 0 0 6px rgba(212,175,55,0.2);
     flex-shrink:0;
   }
+  .brand-icon{ width:66%; height:66%; display:block; }
   .auth-brand-name{
     font-family:'Baloo 2', sans-serif;
     font-weight:800;
     font-size:21px;
+    color:#F5EFE0;
+    letter-spacing:0.4px;
   }
   .auth-brand-sub{
     font-size:11px;
-    opacity:0.75;
+    color:rgba(245,239,224,0.6);
     letter-spacing:1.2px;
     margin-top:1px;
   }
   .auth-card{
-    background:var(--paper);
-    color:var(--ink);
+    background:linear-gradient(160deg, #161B33 0%, #0A0D1B 100%);
+    color:#F5EFE0;
     border-radius:20px;
     padding:26px 22px 24px;
     margin-top:auto;
-    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    border:1px solid rgba(212,175,55,0.35);
+    box-shadow:0 24px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.03);
   }
   .auth-title{
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
     font-size:21px;
-    color:var(--indigo-deep);
+    color:#F0D488;
+    letter-spacing:0.2px;
+    position:relative;
+    padding-bottom:10px;
+  }
+  .auth-title::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:34px; height:3px;
+    border-radius:2px;
+    background:linear-gradient(90deg, #F7E1A0, #D4AF37);
   }
   .auth-subtitle{
     font-size:12.5px;
-    color:#8a7c5e;
-    margin-top:3px;
+    color:rgba(245,239,224,0.55);
+    margin-top:8px;
     margin-bottom:20px;
   }
   .field{ margin-bottom:14px; }
@@ -116,10 +132,20 @@
     outline:none;
   }
   .field input:focus{ border-color:var(--marigold); }
+
+  /* Dark premium field styling, scoped to the auth cards only */
+  .auth-card .field label{ color:rgba(245,239,224,0.65); }
+  .auth-card .field input{
+    border:1.5px solid rgba(212,175,55,0.25);
+    background:rgba(255,255,255,0.04);
+    color:#F5EFE0;
+  }
+  .auth-card .field input::placeholder{ color:rgba(245,239,224,0.35); }
+  .auth-card .field input:focus{ border-color:#D4AF37; box-shadow:0 0 0 3px rgba(212,175,55,0.12); }
   .auth-error{
-    background:#FDEAEA;
-    color:var(--danger);
-    border:1px solid #F3C6C6;
+    background:rgba(194,59,59,0.15);
+    color:#FF8A8A;
+    border:1px solid rgba(194,59,59,0.4);
     border-radius:10px;
     padding:9px 12px;
     font-size:12.5px;
@@ -129,33 +155,35 @@
   .auth-error.show{ display:block; }
   .auth-submit{
     width:100%;
-    background:var(--indigo-deep);
-    color:#fff;
+    background:linear-gradient(135deg, #F7E1A0, #D4AF37 55%, #A9791F);
+    color:#1B140A;
     border:none;
     border-radius:11px;
     padding:13px;
     font-size:14.5px;
-    font-weight:700;
+    font-weight:800;
+    letter-spacing:0.2px;
     cursor:pointer;
     margin-top:4px;
+    box-shadow:0 8px 20px rgba(212,175,55,0.3);
   }
   .auth-submit:disabled{ opacity:0.6; cursor:default; }
   .auth-submit:active{ opacity:0.85; }
   .auth-switch{
     text-align:center;
     font-size:12.5px;
-    color:#8a7c5e;
+    color:rgba(245,239,224,0.55);
     margin-top:16px;
   }
   .auth-switch a{
-    color:var(--pink);
+    color:#F0D488;
     font-weight:700;
     text-decoration:none;
     cursor:pointer;
   }
   .auth-note{
     font-size:10.5px;
-    color:#a89a7a;
+    color:rgba(245,239,224,0.35);
     text-align:center;
     margin-top:14px;
     line-height:1.5;
@@ -193,10 +221,10 @@
   .brand-badge{
     width:38px;height:38px;
     border-radius:50%;
-    background:var(--marigold);
+    background:radial-gradient(circle at 32% 28%, #2b2308, #0c0a04 75%);
     display:flex;align-items:center;justify-content:center;
-    font-size:20px;
-    border:2px solid #fff;
+    border:1.5px solid #D4AF37;
+    box-shadow:0 0 12px rgba(212,175,55,0.4), inset 0 0 5px rgba(212,175,55,0.2);
   }
   .brand-name{ font-family:'Baloo 2', sans-serif; font-weight:800; font-size:19px; }
   .brand-sub{ font-size:10px; opacity:0.75; letter-spacing:1.3px; margin-top:1px; }
@@ -414,6 +442,82 @@
     font-weight:600;
   }
   .loading-overlay.show{ display:flex; }
+
+  /* ================= PROFILE ================= */
+  .profile-hero{
+    padding:24px 20px 10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .avatar-wrap{
+    position:relative;
+    width:96px;height:96px;
+    margin-bottom:12px;
+  }
+  .avatar-circle{
+    width:96px;height:96px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:32px;
+    overflow:hidden;
+    border:3px solid var(--marigold);
+  }
+  .avatar-circle img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .avatar-edit-btn{
+    position:absolute;
+    bottom:0; right:0;
+    width:30px;height:30px;
+    border-radius:50%;
+    background:var(--marigold);
+    border:2px solid var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .avatar-edit-btn input[type=file]{ display:none; }
+  .profile-name{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:19px; color:var(--indigo-deep); }
+  .profile-username{ font-size:12px; color:#8a7c5e; margin-top:2px; }
+  .profile-balance-pill{
+    margin-top:12px;
+    background:linear-gradient(120deg, #FFF3D6, #FFEBE0);
+    border:1.5px solid var(--line);
+    border-radius:30px;
+    padding:8px 18px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    color:var(--indigo-deep);
+    font-size:15px;
+  }
+  .profile-form{ padding-top:4px; }
+  .profile-save{
+    width:100%;
+    background:var(--indigo-deep);
+    color:#fff;
+    border:none;
+    border-radius:11px;
+    padding:13px;
+    font-size:14.5px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:6px;
+  }
+  .profile-save:disabled{ opacity:0.6; cursor:default; }
+  .profile-msg{
+    font-size:12px;
+    border-radius:10px;
+    padding:9px 12px;
+    margin-bottom:14px;
+    display:none;
+  }
+  .profile-msg.show{ display:block; }
+  .profile-msg.err{ background:#FDEAEA; color:var(--danger); border:1px solid #F3C6C6; }
+  .profile-msg.ok{ background:#E6F5EA; color:var(--leaf); border:1px solid #C9E9D2; }
 </style>
 </head>
 <body>
@@ -423,15 +527,29 @@
   <!-- ========== LOGIN SCREEN ========== -->
   <div class="auth-screen" id="loginScreen">
     <div class="auth-brand">
-      <div class="auth-badge">🛺</div>
+      <div class="auth-badge">
+        <svg class="brand-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F9E2A4"/>
+              <stop offset="45%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#9C7418"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="45" fill="url(#goldGradLogin)" stroke="#7C5810" stroke-width="2"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#7C5810" stroke-width="1.2" opacity="0.55"/>
+          <text x="50" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#3A2A06" text-anchor="middle">৳</text>
+        </svg>
+      </div>
+
       <div>
         <div class="auth-brand-name">TaskBazaar BD</div>
         <div class="auth-brand-sub">SIMPLE TASKS, HONEST PAY</div>
       </div>
     </div>
     <div class="auth-card">
-      <div class="auth-title">Welcome back</div>
-      <div class="auth-subtitle">Log in to continue earning</div>
+      <div class="auth-title">Your Time. Your Gold.</div>
+      <div class="auth-subtitle">Log in and keep earning in style</div>
       <div class="auth-error" id="loginError"></div>
       <div class="field">
         <label>Username</label>
@@ -450,7 +568,21 @@
   <!-- ========== SIGNUP SCREEN ========== -->
   <div class="auth-screen" id="signupScreen" style="display:none;">
     <div class="auth-brand">
-      <div class="auth-badge">🛺</div>
+      <div class="auth-badge">
+        <svg class="brand-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGradSignup" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F9E2A4"/>
+              <stop offset="45%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#9C7418"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="45" fill="url(#goldGradSignup)" stroke="#7C5810" stroke-width="2"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="#7C5810" stroke-width="1.2" opacity="0.55"/>
+          <text x="50" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#3A2A06" text-anchor="middle">৳</text>
+        </svg>
+      </div>
+
       <div>
         <div class="auth-brand-name">TaskBazaar BD</div>
         <div class="auth-brand-sub">SIMPLE TASKS, HONEST PAY</div>
@@ -483,7 +615,20 @@
     <div class="header">
       <div class="topbar">
         <div class="brand">
-          <div class="brand-badge">🛺</div>
+          <div class="brand-badge">
+            <svg class="brand-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="goldGradHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F9E2A4"/>
+                  <stop offset="45%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#9C7418"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="45" fill="url(#goldGradHeader)" stroke="#7C5810" stroke-width="2"/>
+              <circle cx="50" cy="50" r="37" fill="none" stroke="#7C5810" stroke-width="1.2" opacity="0.55"/>
+              <text x="50" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#3A2A06" text-anchor="middle">৳</text>
+            </svg>
+          </div>
           <div>
             <div class="brand-name">TaskBazaar</div>
             <div class="brand-sub">SIMPLE TASKS, HONEST PAY</div>
@@ -506,49 +651,84 @@
       </div>
     </div>
 
-    <div class="section">
-      <div class="checkin-card">
-        <div class="checkin-left">
-          <div class="t1">🔥 Daily streak — <span id="streakN">0</span> days</div>
-          <div class="t2">Check in once a day for a bonus</div>
+    <div id="homeView">
+      <div class="section">
+        <div class="checkin-card">
+          <div class="checkin-left">
+            <div class="t1">🔥 Daily streak — <span id="streakN">0</span> days</div>
+            <div class="t2">Check in once a day for a bonus</div>
+          </div>
+          <button class="checkin-btn" id="checkinBtn" onclick="doCheckin()">Check in +৳5</button>
         </div>
-        <button class="checkin-btn" id="checkinBtn" onclick="doCheckin()">Check in +৳5</button>
+      </div>
+
+      <div class="section">
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="n" id="doneCount">0</div>
+            <div class="l">Tasks done</div>
+          </div>
+          <div class="stat-box">
+            <div class="n" id="totalEarned">৳0</div>
+            <div class="l">Total earned</div>
+          </div>
+          <div class="stat-box">
+            <div class="n">৳20+</div>
+            <div class="l">Withdraw limit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="dash"></span>Today's tasks</div>
+        <div id="taskList"></div>
+      </div>
+
+      <div class="section">
+        <div class="note">
+          <b>Transparency note:</b> we never sell Facebook, Gmail, or Instagram accounts, and there's no deposit or "activation fee" required to start working here. Just real tasks for real pay.
+        </div>
       </div>
     </div>
 
-    <div class="section">
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="n" id="doneCount">0</div>
-          <div class="l">Tasks done</div>
+    <div id="profileView" style="display:none;">
+      <div class="profile-hero">
+        <div class="avatar-wrap">
+          <div class="avatar-circle" id="avatarCircle">?</div>
+          <label class="avatar-edit-btn" title="Change photo">
+            📷
+            <input type="file" accept="image/*" id="photoInput" onchange="handlePhotoSelect(event)">
+          </label>
         </div>
-        <div class="stat-box">
-          <div class="n" id="totalEarned">৳0</div>
-          <div class="l">Total earned</div>
-        </div>
-        <div class="stat-box">
-          <div class="n">৳20+</div>
-          <div class="l">Withdraw limit</div>
-        </div>
+        <div class="profile-name" id="profileNameDisplay">—</div>
+        <div class="profile-username" id="profileUsernameDisplay">@—</div>
+        <div class="profile-balance-pill">Balance: ৳<span id="profileBalanceAmt">0</span></div>
       </div>
-    </div>
 
-    <div class="section">
-      <div class="section-title"><span class="dash"></span>Today's tasks</div>
-      <div id="taskList"></div>
-    </div>
-
-    <div class="section">
-      <div class="note">
-        <b>Transparency note:</b> we never sell Facebook, Gmail, or Instagram accounts, and there's no deposit or "activation fee" required to start working here. Just real tasks for real pay.
+      <div class="section profile-form">
+        <div class="section-title"><span class="dash"></span>Edit profile</div>
+        <div class="profile-msg" id="profileMsg"></div>
+        <div class="field">
+          <label>Display name</label>
+          <input type="text" id="profileNameInput" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label>Username (login ID)</label>
+          <input type="text" id="profileUsernameInput" placeholder="username">
+        </div>
+        <div class="field">
+          <label>Gmail / email</label>
+          <input type="email" id="profileEmailInput" placeholder="you@gmail.com">
+        </div>
+        <button class="profile-save" id="profileSaveBtn" onclick="saveProfile()">Save changes</button>
       </div>
     </div>
 
     <div class="navbar">
-      <div class="navitem active"><div class="ic">🏠</div>Home</div>
+      <div class="navitem active" id="navHome" onclick="switchTab('home')"><div class="ic">🏠</div>Home</div>
       <div class="navitem" onclick="showToast('Wallet coming soon')"><div class="ic">👛</div>Wallet</div>
       <div class="navitem" onclick="showToast('Referral link copied')"><div class="ic">👥</div>Refer</div>
-      <div class="navitem" onclick="showToast('Profile coming soon')"><div class="ic">🙍</div>Profile</div>
+      <div class="navitem" id="navProfile" onclick="switchTab('profile')"><div class="ic">🙍</div>Profile</div>
     </div>
   </div>
 
@@ -559,7 +739,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, doc, getDoc, setDoc
+  getFirestore, doc, getDoc, setDoc, deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -608,6 +788,7 @@ const TASKS = [
 
 let currentUser = null;
 let userData = null;
+let pendingPhoto = null; // base64 image staged from the file picker, applied on Save
 
 function showScreen(name){
   document.getElementById('loginScreen').style.display = name==='login' ? 'flex' : 'none';
@@ -659,7 +840,7 @@ async function handleSignup(){
       return;
     }
     const record = {
-      name, password,
+      name, password, email:'', photo:null,
       balance:0, totalEarned:0, streak:0, lastCheckin:null, doneTasks:[]
     };
     const ok = await saveUserRecord(username, record);
@@ -709,8 +890,10 @@ window.handleLogin = handleLogin;
 function handleLogout(){
   currentUser = null;
   userData = null;
+  pendingPhoto = null;
   document.getElementById('loginUsername').value = '';
   document.getElementById('loginPassword').value = '';
+  switchTab('home');
   showScreen('login');
 }
 window.handleLogout = handleLogout;
@@ -792,7 +975,150 @@ function render(){
   });
 }
 
+/* ================= PROFILE TAB ================= */
+
+function switchTab(tab){
+  document.getElementById('homeView').style.display = tab==='home' ? 'block' : 'none';
+  document.getElementById('profileView').style.display = tab==='profile' ? 'block' : 'none';
+  document.getElementById('navHome').classList.toggle('active', tab==='home');
+  document.getElementById('navProfile').classList.toggle('active', tab==='profile');
+  if(tab==='profile') renderProfile();
+}
+window.switchTab = switchTab;
+
+function setAvatarPreview(src){
+  document.getElementById('avatarCircle').innerHTML = `<img src="${src}" alt="profile photo">`;
+}
+function setAvatarInitials(name){
+  const letter = (name || '?').trim().charAt(0).toUpperCase() || '?';
+  document.getElementById('avatarCircle').textContent = letter;
+}
+
+// Resize + compress the picked image client-side before it ever gets
+// saved to Firestore, so a phone photo doesn't blow past document size limits.
+function resizeImageFile(file, maxSize = 220, quality = 0.75){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        let w = img.width, h = img.height;
+        if(w > h){ if(w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; } }
+        else { if(h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; } }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => reject(new Error('bad image'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('read failed'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhotoSelect(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    showToast('Please choose an image file');
+    return;
+  }
+  try{
+    const dataUrl = await resizeImageFile(file);
+    pendingPhoto = dataUrl;
+    setAvatarPreview(dataUrl);
+  }catch(e){
+    showToast('Could not read that image');
+  }
+}
+window.handlePhotoSelect = handlePhotoSelect;
+
+function showProfileMsg(msg, isErr){
+  const el = document.getElementById('profileMsg');
+  el.textContent = msg;
+  el.className = 'profile-msg show ' + (isErr ? 'err' : 'ok');
+}
+function clearProfileMsg(){
+  document.getElementById('profileMsg').className = 'profile-msg';
+}
+
+function renderProfile(){
+  pendingPhoto = null;
+  document.getElementById('profileNameDisplay').textContent = userData.name;
+  document.getElementById('profileUsernameDisplay').textContent = '@' + currentUser;
+  document.getElementById('profileBalanceAmt').textContent = userData.balance;
+  document.getElementById('profileNameInput').value = userData.name || '';
+  document.getElementById('profileUsernameInput').value = currentUser;
+  document.getElementById('profileEmailInput').value = userData.email || '';
+  clearProfileMsg();
+  if(userData.photo) setAvatarPreview(userData.photo);
+  else setAvatarInitials(userData.name);
+}
+
+async function saveProfile(){
+  clearProfileMsg();
+  const newName = document.getElementById('profileNameInput').value.trim();
+  const newUsername = document.getElementById('profileUsernameInput').value.trim().toLowerCase();
+  const newEmail = document.getElementById('profileEmailInput').value.trim();
+
+  if(!newName){
+    showProfileMsg('Name cannot be empty.', true);
+    return;
+  }
+  if(!/^[a-z0-9_]{3,20}$/.test(newUsername)){
+    showProfileMsg('Username: 3–20 letters, numbers, or underscores.', true);
+    return;
+  }
+  if(newEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){
+    showProfileMsg('That email looks invalid.', true);
+    return;
+  }
+
+  const btn = document.getElementById('profileSaveBtn');
+  btn.disabled = true;
+  setLoading(true, 'Saving profile…');
+  try{
+    const usernameChanged = newUsername !== currentUser;
+    if(usernameChanged){
+      const existing = await getUserRecord(newUsername);
+      if(existing){
+        showProfileMsg('That username is already taken.', true);
+        return;
+      }
+    }
+
+    userData.name = newName;
+    userData.email = newEmail;
+    if(pendingPhoto) userData.photo = pendingPhoto;
+
+    if(usernameChanged){
+      // Firestore has no built-in "rename" — write the record under the
+      // new key, confirm it saved, then remove the old key.
+      const ok = await saveUserRecord(newUsername, userData);
+      if(!ok){ showProfileMsg('Could not reach the server. Try again.', true); return; }
+      try{ await deleteDoc(doc(db, "accounts", currentUser)); }catch(e){ /* old doc cleanup best-effort */ }
+      currentUser = newUsername;
+    } else {
+      const ok = await saveUserRecord(currentUser, userData);
+      if(!ok){ showProfileMsg('Could not reach the server. Try again.', true); return; }
+    }
+
+    document.getElementById('userDisplayName').textContent = userData.name;
+    pendingPhoto = null;
+    renderProfile();
+    render();
+    showProfileMsg('Profile saved!', false);
+    showToast('Profile updated');
+  } finally {
+    btn.disabled = false;
+    setLoading(false);
+  }
+}
+window.saveProfile = saveProfile;
+
 showScreen('login');
 </script>
 </body>
-  </html>
+</html>
