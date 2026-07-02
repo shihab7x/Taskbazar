@@ -732,5 +732,33 @@ function render(){
   showScreen('login');
 })();
 </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDQANN762U4_MeIKbryd_ERs3WKwvzAx4g",
+    authDomain: "taskbazar-3e585.firebaseapp.com",
+    projectId: "taskbazar-3e585",
+    storageBucket: "taskbazar-3e585.appspot.com",
+    messagingSenderId: "1014058752717",
+    appId: "1:1014058752717:web:028d8ce77af769ee4f6784"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ডাটাবেস ফাংশন
+  window.storage = {
+    get: async (key) => {
+      const docRef = doc(db, "accounts", key);
+      const docSnap = await getDoc(docRef);
+      return docSnap.exists() ? { value: JSON.stringify(docSnap.data()) } : null;
+    },
+    set: async (key, value) => {
+      await setDoc(doc(db, "accounts", key), JSON.parse(value));
+    }
+  };
+  </script>
 </body>
   </html>
